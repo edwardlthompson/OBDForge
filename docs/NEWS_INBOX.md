@@ -62,3 +62,13 @@ A Cursor planning agent should review these items and fold the useful ones into 
 
 - [ ] Research Euro 7 OBM data (monitoring statuses, OBM warning-distance and inducement counters per Implementing Reg. (EU) 2025/1707 Annex I/II) and write a note on how OBDForge should read and show it, plus a clear-DTC interlock warning that a reset does not end an inducement countdown — Euro 7 cars expose these over the generic OBD port from Nov 29, and a DIY user clearing codes on one needs to know the start-limit countdown keeps running. Label: `[AGENT]` · Priority: P3 · https://eur-lex.europa.eu/eli/reg_impl/2025/1707/oj/eng (research note only; no code until spec tables or a test vehicle are available)
 - [ ] Use Gradle 9.9.3 rather than 9.9.2 when doing the open wrapper bump — 9.9.3 has the same security fixes plus a Windows startup regression fix, so one bump covers both. Label: `[AGENT]` · Priority: P3 · https://github.com/gradle/gradle/releases/tag/v9.9.3 (BUILD_PLAN row left unchanged)
+
+## 2026-11-30
+
+**News and updates**
+
+- Malspark [found five malicious GGUF models on Hugging Face](https://malspark.com/blog/malicious-gguf-models-hugging-face/) (2,428 downloads; scan Nov 26, post Nov 27): a Windows RAT hidden after the last tensor and chat templates poisoned to tell the user or an agent to run commands. [GGUF Radar](https://github.com/Root0ne/gguf-radar) (MIT) checks templates and trailing bytes without loading the model. OBDForge's docs/LOCAL_AI.md proposes a `foss` path of llama.cpp plus a user-picked GGUF, so that path would load untrusted model files on a phone.
+
+**Tasks for the planning agent**
+
+- [ ] Add a model-file safety section to the llama.cpp + user-picked GGUF proposal in docs/LOCAL_AI.md: reject files with bytes after the last tensor, show or pin the chat template instead of trusting the file's, and point users to scanned or official sources — A poisoned template could make the DTC assistant tell a driver to run or install something. Label: `[AGENT]` · Priority: P3 · https://malspark.com/blog/malicious-gguf-models-hugging-face/

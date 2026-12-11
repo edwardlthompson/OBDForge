@@ -72,3 +72,13 @@ A Cursor planning agent should review these items and fold the useful ones into 
 **Tasks for the planning agent**
 
 - [ ] Add a model-file safety section to the llama.cpp + user-picked GGUF proposal in docs/LOCAL_AI.md: reject files with bytes after the last tensor, show or pin the chat template instead of trusting the file's, and point users to scanned or official sources — A poisoned template could make the DTC assistant tell a driver to run or install something. Label: `[AGENT]` · Priority: P3 · https://malspark.com/blog/malicious-gguf-models-hugging-face/
+
+## 2026-12-11
+
+**News and updates**
+
+- Gradle [9.9.4](https://docs.gradle.org/9.9.4/release-notes.html) and [8.14.9](https://docs.gradle.org/8.14.9/release-notes.html) (Dec 10) fix a **Critical (9.3)** code-injection bug in Kotlin DSL plugin accessors and a High (8.9) bug where the repository content filter includeModule matched module names as regular expressions, so a filter could let in modules it was meant to exclude. Both also bump bundled Apache Commons Codec, Apache MINA SSHD (4 CVEs) and dd-plist. This repo's wrapper is on 9.9.1; the target is 9.9.4.
+
+**Tasks for the planning agent**
+
+- [x] Bump the Gradle wrapper 9.9.1 → 9.9.4 and commit the regenerated wrapper jar and distributionSha256Sum (Critical Kotlin DSL plugin-accessor code injection, High includeModule regex filter; supersedes the open 9.9.2/8.14.8 wrapper row) — It closes a Critical build-time code-injection hole and a dependency-filter bypass in every Gradle build of this repo. Label: [AGENT] · Priority: P1 · https://docs.gradle.org/9.9.4/release-notes.html (synced to BUILD_PLAN)
